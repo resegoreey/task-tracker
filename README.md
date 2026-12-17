@@ -31,9 +31,9 @@ docker compose up --build
 
 Open these URLs:
 
-- App: http://localhost:8000
-- API documentation: http://localhost:8000/docs
-- Health check: http://localhost:8000/api/health
+- App: http://localhost:8001
+- API documentation: http://localhost:8001/docs
+- Health check: http://localhost:8001/api/health
 
 Stop the containers with `Ctrl+C`, or run `docker compose down`.
 
