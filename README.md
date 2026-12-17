@@ -83,7 +83,7 @@ task-tracker/
 └── requirements.txt
 ```
 
-## Ideas for improvements
+<!-- ## Ideas for improvements
 
 - Add automated API tests
 - Add task due dates
@@ -93,4 +93,4 @@ task-tracker/
 
 ## Notes
 
-This is a learning and portfolio project. The default database credentials are for local development only. Change them before deploying the application publicly.
+This is a learning and portfolio project. The default database credentials are for local development only. Change them before deploying the application publicly. -->
