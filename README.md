@@ -8,7 +8,7 @@ The project demonstrates backend development, REST API integration, relational d
 
 ## Application Preview
 
-![Task Tracker Dashboard](docs/screenshots/dashboard.png)
+![Task Tracker Dashboard](docs/screenshots/task-tracker-dashboard.png)
 
 ## Project Overview
 
