@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+
+    <main class="container">
+
+      <header>
+        <div>
+          <p class="eyebrow">PERSONAL WORKSPACE</p>
+          <h1>Task Tracker</h1>
+          <p class="subtitle">A simple place to keep work moving.</p>
+        </div>
+        <span class="status-pill"><span></span> API connected</span>
+      </header>
+
+      <section class="summary" aria-label="Task summary">
+        <article>
+          <span>All tasks</span><strong id="total-count">0</strong>
+        </article>
+
+        <article>
+          <span>In progress</span><strong id="doing-count">0</strong>
+        </article>
+        
+        <article>
+          <span>Completed</span><strong id="done-count">0</strong>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>Add a task</h2>
+        <form id="task-form">
+          <label for="title">Task title</label>
+          <input
+            id="title"
+            name="title"
+            maxlength="120"
+            placeholder="e.g. Finish portfolio homepage"
+            required
+          />
+          <label for="description">Description <span>(optional)</span></label>
+          <textarea
+            id="description"
+            name="description"
+            rows="3"
+            placeholder="Add a few details..."
+          ></textarea>
+          <button type="submit">Add task</button>
+        </form>
+        <p id="message" class="message" role="status"></p>
+      </section>
+
+      <section class="tasks-section">
+        <div class="section-heading">
+          <div>
+            <h2>Your tasks</h2>
+            <p>Update the status as you make progress.</p>
+          </div>
+          <select id="filter" aria-label="Filter tasks">
+            <option value="all">All tasks</option>
+            <option value="todo">To do</option>
+            <option value="doing">In progress</option>
+            <option value="done">Completed</option>
+          </select>
+        </div>
+        <div id="task-list" class="task-list"></div>
+      </section>
+      <!-- <footer>Built with HTML, CSS, JavaScript, FastAPI and PostgreSQL.</footer> -->
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
