@@ -1,96 +1,147 @@
 # Task Tracker
 
-A small full-stack task management app built to practise the basics of frontend development, Python APIs, relational databases, Docker and GitHub Actions.
+A simple full-stack task management application built with Python, FastAPI and PostgreSQL. The application allows users to create, manage, update and track tasks through a clean web interface.
 
-## Features
+The project demonstrates backend development, REST API integration, relational database management, containerisation and continuous integration using GitHub Actions.
 
-- Add a task with a title and description
-- View all tasks
-- Change a task between To do, In progress and Completed
-- Filter tasks by status
-- Delete tasks
-- Store task data in PostgreSQL
+![CI](https://github.com/resegoreey/task-tracker/actions/workflows/ci.yml/badge.svg)
 
-## Tech stack
+## Application Preview
 
-- HTML, CSS and vanilla JavaScript
-- Python and FastAPI
-- PostgreSQL
-- Docker and Docker Compose
-- GitHub Actions for a basic CI check
+![Task Tracker Dashboard](docs/screenshots/dashboard.png)
 
-## Run with Docker Compose
+## Project Overview
 
-You only need Docker and Docker Compose installed.
+Task Tracker is a containerised web application consisting of a frontend, a FastAPI backend and a PostgreSQL database.
+
+### Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive layout |
+| JavaScript | Frontend functionality and API requests |
+| Python | Backend development |
+| FastAPI | REST API |
+| PostgreSQL | Relational database |
+| Docker | Application containerisation |
+| Docker Compose | Multi-container orchestration |
+| GitHub Actions | Continuous Integration |
+
+## Application Features
+
+- Create new tasks.
+- View all saved tasks.
+- Update task information and status.
+- Delete tasks.
+- Filter tasks by status.
+- Track task statistics.
+- Persist application data using PostgreSQL.
+
+## Application Architecture
+
+The application uses three main components:
+
+1. Frontend – HTML, CSS and JavaScript.
+2. Backend – Python and FastAPI.
+3. Database – PostgreSQL.
+
+Docker Compose manages the application containers and creates a private network that allows the backend to communicate with the database.
+
+## Getting Started
+
+### Prerequisites
+
+- Docker
+- Docker Compose
+- Git
+
+### Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/task-tracker.git
+git clone https://github.com/resegoreey/task-tracker.git
 cd task-tracker
+```
+
+### Start the application
+
+```bash
 docker compose up --build
 ```
 
-Open these URLs:
+### Access the application
 
-- App: http://localhost:8001
+- Application: http://localhost:8001
 - API documentation: http://localhost:8001/docs
 - Health check: http://localhost:8001/api/health
 
-Stop the containers with `Ctrl+C`, or run `docker compose down`.
-
-The database data is stored in a named Docker volume, so it remains when containers are stopped. To remove the database data as well, run `docker compose down -v`.
-
-## How the containers communicate
-
-Compose creates a private network named `task-network`. The FastAPI container connects to PostgreSQL using the service name `db`:
-
-`postgresql://postgres:postgres@db:5432/tasktracker`
-
-Inside the Docker network, `db` is the hostname. The browser accesses FastAPI through port `8000` on your computer.
-
-## Run without Docker (optional)
-
-Create a PostgreSQL database named `tasktracker`, then set `DATABASE_URL` to your local PostgreSQL connection string.
+### Stop the application
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
+docker compose down
 ```
 
-On Windows, activate the virtual environment with `.venv\\Scripts\\activate`.
+## Docker Configuration
 
-## CI
+The application uses Docker Compose to manage two services:
 
-The GitHub Actions workflow in `.github/workflows/ci.yml` runs on pushes and pull requests to `main`. It installs the Python requirements and checks the application files for Python syntax errors.
+- **web:** Runs the FastAPI application.
+- **db:** Runs the PostgreSQL database.
 
-## Project structure
+Both services communicate through a custom Docker bridge network.
+
+The backend connects to PostgreSQL using the database service name `db` rather than a hardcoded IP address.
+
+A named Docker volume is used to persist database data between container restarts.
+
+## CI Pipeline
+
+GitHub Actions is used to automate basic checks whenever code is pushed to the main branch or a pull request is created.
+
+The current workflow:
+
+1. Checks out the repository.
+2. Sets up Python.
+3. Installs project dependencies.
+4. Checks Python files for syntax errors.
+
+## Project Structure
 
 ```text
 task-tracker/
+│
 ├── app/
+│   ├── __init__.py
 │   ├── database.py
 │   ├── main.py
 │   ├── models.py
 │   └── schemas.py
+│
 ├── frontend/
 │   ├── index.html
-│   ├── script.js
-│   └── style.css
-├── .github/workflows/ci.yml
+│   ├── style.css
+│   └── script.js
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
 ├── Dockerfile
 ├── docker-compose.yml
-└── requirements.txt
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-<!-- ## Ideas for improvements
+## Future Improvements
 
-- Add automated API tests
-- Add task due dates
-- Add a search field
-- Add user accounts and login
-- Add database migrations
+- Automated API testing.
+- User authentication.
+- Task deadlines.
+- Task search functionality.
+- Database migrations.
+- Cloud deployment.
 
-## Notes
+## Author
 
-This is a learning and portfolio project. The default database credentials are for local development only. Change them before deploying the application publicly. -->
+Developed as a personal portfolio project to demonstrate practical experience with full-stack development, Python APIs, PostgreSQL, Docker and CI workflows.
